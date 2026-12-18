@@ -1,0 +1,9 @@
+node_modules/
+dist/
+work/
+release/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+THIRD_PARTY_NOTICES.md

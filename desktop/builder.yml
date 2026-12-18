@@ -1,0 +1,45 @@
+appId: cz.folio.markdown
+productName: Folio
+extraMetadata:
+  desktopName: cz.folio.markdown.desktop
+directories:
+  output: release
+files:
+  - dist/index.html
+  - desktop/main.cjs
+  - desktop/files.cjs
+  - desktop/preload.cjs
+  - desktop/icon.png
+  # Vite inlines renderer dependencies. Main and preload use only built-ins.
+  - '!**/node_modules/**'
+extraResources:
+  - THIRD_PARTY_NOTICES.md
+asar: true
+npmRebuild: false
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+icon: desktop/icon.png
+fileAssociations:
+  - ext: [md, markdown, mdown]
+    name: Markdown
+    mimeType: text/markdown
+    role: Editor
+linux:
+  target: AppImage
+  category: Office
+  syncDesktopName: true
+  # Avoid electron-builder's unconditional --no-sandbox in .desktop files.
+  executableArgs: []
+mac:
+  target: dmg
+  category: public.app-category.productivity
+win:
+  target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
